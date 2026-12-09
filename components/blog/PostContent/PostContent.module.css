@@ -89,6 +89,26 @@
   gap: 16px;
 }
 
+.byline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: #0d0d0e;
+}
+
+.bylineAvatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  padding: 4px;
+  box-sizing: border-box;
+  background: #0d0d0e;
+  object-fit: contain;
+}
+
 .date {
   font-family: 'DM Sans', Arial, sans-serif;
   font-weight: 400;
@@ -163,6 +183,18 @@
   color: #0d0d0e;
   margin: 36px 0 12px;
   scroll-margin-top: 110px;
+}
+
+/* Headings renumbered by normalizeHeadingLevels keep their original size. */
+.content h2[data-visual-level="3"] {
+  font-size: 22px;
+  margin: 36px 0 12px;
+}
+
+.content h2[data-visual-level="4"],
+.content h3[data-visual-level="4"] {
+  font-size: 18px;
+  margin: 28px 0 10px;
 }
 
 .content h4 {

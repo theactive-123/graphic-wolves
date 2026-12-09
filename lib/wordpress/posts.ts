@@ -69,7 +69,15 @@ export async function getAllPublishedPosts(): Promise<WordPressPost[]> {
   return posts;
 }
 
+/**
+ * Whether graphicwolves.com/blog/<slug> should be indexed.
+ *
+ * Deliberately ignores Yoast's robots value: the WordPress backend
+ * (blogs.graphicwolves.com) is set to noindex site-wide so Google doesn't index
+ * the backend copy, and Yoast then reports every post as noindex. Copying that
+ * here would noindex the real blog. Unpublish or password-protect a post in
+ * WordPress to keep it out of search.
+ */
 export function isIndexablePost(post: WordPressPost): boolean {
-  return post.status === 'publish' && !post.content.protected &&
-    post.yoast_head_json?.robots?.index !== 'noindex';
+  return post.status === 'publish' && !post.content.protected;
 }

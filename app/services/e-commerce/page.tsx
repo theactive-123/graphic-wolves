@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import ServiceDetails from "@/components/services/ServiceDetails/ServiceDetails";
+import { SERVICE_CONTENT } from "@/lib/service-content";
 import Header from "@/components/layout/Header/Header";
 import FooterSection from "@/components/layout/Footer/FooterSection";
 import ReviewsSection from "@/components/home/ReviewsSection/ReviewsSection";
@@ -7,13 +10,13 @@ import EcommerceStatementSection from "@/components/services/e-commerce/Ecommerc
 import EcommerceProcessSection from "@/components/services/e-commerce/EcommerceProcessSection/EcommerceProcessSection";
 import EcommerceTechnologies from "@/components/services/e-commerce/EcommerceTechnologies/EcommerceTechnologies";
 import EcommerceFeaturedWork from "@/components/services/e-commerce/EcommerceFeaturedWork/EcommerceFeaturedWork";
-export const metadata: Metadata = {
-  title: { absolute: "Shopify E-Commerce Design & Development | Graphic Wolves" },
+export const metadata: Metadata = pageMetadata({
+  title: "Shopify Design & Development Agency | Graphic Wolves",
   description:
-    "Graphic Wolves offers Shopify development, custom themes, e-commerce integrations, and conversion-focused store experiences.",
+    "Shopify design and development agency: custom themes, Shopify Plus builds, app integrations and conversion-focused stores by Graphic Wolves.",
+  path: "/services/e-commerce",
   keywords: ["shopify plus agency","shopify development agency","ecommerce website design company","ecommerce development agency","shopify agency"],
-  alternates: { canonical: "/services/e-commerce" },
-};
+});
 export default function EcommercePage() {
 	return (
 		<main data-page="e-commerce">
@@ -38,6 +41,7 @@ export default function EcommercePage() {
 			<EcommerceProcessSection />
 			<EcommerceTechnologies />
 			<EcommerceFeaturedWork />
+			<ServiceDetails content={SERVICE_CONTENT["e-commerce"]} id="e-commerce" />
 			<ReviewsSection />
 			<FooterSection />
 		</main>

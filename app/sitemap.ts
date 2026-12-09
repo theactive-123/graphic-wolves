@@ -4,6 +4,7 @@ import { getAllPublishedPosts, isIndexablePost } from "@/lib/wordpress/posts";
 import { getCategories } from "@/lib/wordpress/categories";
 import { absoluteUrl } from "@/lib/seo";
 import sourceDates from "@/lib/seo-dates.json";
+import { NOINDEX_CATEGORY_SLUGS } from "@/lib/blog-categories";
 
 // Re-evaluate inventory per request; WordPress requests use the shared ISR cache.
 // Let upstream failures fail the request instead of returning an incomplete sitemap.
@@ -27,7 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...posts.map((post) => ({
       url: absoluteUrl('/blog/' + post.slug), lastModified: modified(post),
     })),
-    ...categories.map((category) => {
+    ...categories.filter((category) => !NOINDEX_CATEGORY_SLUGS.has(category.slug)).map((category) => {
       const members = posts.filter((post) => post.categories.includes(category.id));
       return {
         url: absoluteUrl('/blog/category/' + category.slug),

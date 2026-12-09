@@ -8,3 +8,40 @@
   max-width: 1200px;
   margin: 0 auto;
 }
+
+.intro {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 24px;
+  box-sizing: border-box;
+}
+
+.introHeading {
+  margin: 0 0 16px;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #0d0d0e;
+}
+
+.introText {
+  max-width: 760px;
+  margin: 0 0 14px;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(17, 17, 17, 0.75);
+}
+
+.introLink {
+  display: inline-block;
+  margin-top: 4px;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #0d0d0e;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

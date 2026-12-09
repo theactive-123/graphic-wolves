@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./AboutFaqSection.module.css";
 
-const faqs = [
+const defaultFaqs = [
   {
     question: "What is the Design Process?",
     answer:
@@ -26,7 +26,13 @@ const faqs = [
   },
 ];
 
-export default function AboutFaqSection() {
+export default function AboutFaqSection({
+  faqs = defaultFaqs,
+  idPrefix = "about-faq",
+}: {
+  faqs?: { question: string; answer: string }[];
+  idPrefix?: string;
+} = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(2);
 
@@ -67,12 +73,12 @@ export default function AboutFaqSection() {
     <section
       ref={sectionRef}
       className={styles.faqSection}
-      aria-labelledby="about-faq-heading"
+      aria-labelledby={`${idPrefix}-heading`}
     >
       <span className={styles.purpleMark} aria-hidden="true" />
 
       <div className={styles.inner}>
-        <h2 id="about-faq-heading" className={styles.heading}>
+        <h2 id={`${idPrefix}-heading`} className={styles.heading}>
           <span>Frequently</span>
           <span className={styles.askedWord}>
             <span className={styles.askWord}>
@@ -90,7 +96,7 @@ export default function AboutFaqSection() {
         <div className={styles.accordion}>
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
-            const answerId = `about-faq-answer-${index}`;
+            const answerId = `${idPrefix}-answer-${index}`;
 
             return (
               <article className={styles.faqItem} key={faq.question}>

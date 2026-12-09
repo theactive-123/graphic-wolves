@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import type { WordPressPost } from '@/lib/wordpress/types';
-import { getFeaturedImage, getPostCategories, formatDate } from '@/lib/wordpress/types';
+import { decodeEntities, getFeaturedImage, getPostCategories, formatDate } from '@/lib/wordpress/types';
 import styles from './BlogCard.module.css';
 
 interface BlogCardProps {
@@ -13,9 +13,9 @@ export default function BlogCard({ post, variant = 'default' }: BlogCardProps) {
   const image = getFeaturedImage(post);
   const categories = getPostCategories(post);
 
-  const excerpt = post.excerpt.rendered
-    .replace(/<[^>]*>/g, '')
-    .replace(/\[&hellip;\]/g, '...')
+  const excerpt = decodeEntities(
+    post.excerpt.rendered.replace(/<[^>]*>/g, '').replace(/\[&hellip;\]/g, '...')
+  )
     .trim()
     .slice(0, 120);
 

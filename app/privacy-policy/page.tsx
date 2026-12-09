@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Header from "@/components/layout/Header/Header";
 import FooterSection from "@/components/layout/Footer/FooterSection";
 import LegalHero from "@/components/legal/LegalHero/LegalHero";
 import LegalContent from "@/components/legal/LegalContent/LegalContent";
 import styles from "./legal.module.css";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Policy | Graphic Wolves",
   description:
     "Find out how Graphic Wolves collects, uses, and protects your personal information.",
-  alternates: { canonical: "/privacy-policy" },
-};
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (

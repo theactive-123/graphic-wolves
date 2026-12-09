@@ -417,7 +417,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "The Problem",
         paragraphs: [
-          "Most GCSE tutoring stops at one hour a week, leaving parents to juggle costly private tutors, impersonal classes, and untested AI tools. TutorToday combines live micro-classes, 24/7 AI help, coaching, and progress tracking?but needed a website that explained it fast.",
+          "Most GCSE tutoring stops at one hour a week, leaving parents to juggle costly private tutors, impersonal classes, and untested AI tools. TutorToday combines live micro-classes, 24/7 AI help, coaching, and progress tracking—but needed a website that explained it fast.",
         ],
         media: [
           {
@@ -431,7 +431,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "The Discover",
         paragraphs: [
-          "Research showed parents wanted a complete system, not another tutor. So we built the site around one idea: ?Not just a tutor. A full GCSE support system.?",
+          "Research showed parents wanted a complete system, not another tutor. So we built the site around one idea: “Not just a tutor. A full GCSE support system.”",
           "Clear pricing, tutor profiles, Toby AI, micro-classes, reviews, and FAQs answer key objections, while a 7-day free trial lowers risk.",
         ],
         media: [
@@ -488,7 +488,7 @@ export const caseStudies: CaseStudy[] = [
     "category": "Web Development",
     "eyebrow": "A speaker site built to get Brian booked",
     "title": "Speaker Website for BW Speaks",
-    "caption": "We redesigned and developed BW Speaks into a high-impact keynote speaker website that puts Brian Williams? energy, expertise, and credibility front and center?making it easy for event planners to book him.",
+    "caption": "We redesigned and developed BW Speaks into a high-impact keynote speaker website that puts Brian Williams’ energy, expertise, and credibility front and center—making it easy for event planners to book him.",
     "services": [
       "Website Strategy",
       "UX/UI Design",
@@ -508,7 +508,7 @@ export const caseStudies: CaseStudy[] = [
         "titleLayout": "stacked",
         "layout": "split",
         "paragraphs": [
-          "The old website didn?t reflect Brian?s energy, authority, or presence on stage. It told his story but didn?t sell the experience of booking him, leaving event planners without a clear path."
+          "The old website didn’t reflect Brian’s energy, authority, or presence on stage. It told his story but didn’t sell the experience of booking him, leaving event planners without a clear path."
         ]
       },
       {
@@ -516,13 +516,13 @@ export const caseStudies: CaseStudy[] = [
         "titleLayout": "stacked",
         "layout": "split",
         "paragraphs": [
-          "Build a confident, human, energetic speaker website that shows who Brian is, what his keynotes deliver, why he stands out, and how to book him?without feeling overly corporate."
+          "Build a confident, human, energetic speaker website that shows who Brian is, what his keynotes deliver, why he stands out, and how to book him—without feeling overly corporate."
         ]
       },
       {
         "title": "The Discover",
         "paragraphs": [
-          "We studied Brian?s positioning, audiences, and competing speakers and found one clear opportunity: sell transformation, not credentials. Messaging centers on Confidence, Kindness, and Action?what Brian changes for teams and organizations."
+          "We studied Brian’s positioning, audiences, and competing speakers and found one clear opportunity: sell transformation, not credentials. Messaging centers on Confidence, Kindness, and Action—what Brian changes for teams and organizations."
         ],
         "media": [
           {
@@ -562,7 +562,7 @@ export const caseStudies: CaseStudy[] = [
       {
         "title": "The Result",
         "paragraphs": [
-          "BW Speaks now has a bold personal brand website that captures Brian?s presence, builds trust with social proof and video, and gives event planners a fast, frictionless path to a booking inquiry."
+          "BW Speaks now has a bold personal brand website that captures Brian’s presence, builds trust with social proof and video, and gives event planners a fast, frictionless path to a booking inquiry."
         ]
       }
     ]

@@ -42,6 +42,10 @@ export default function StatsSection() {
 
         const obj = { value: 0 };
 
+        // The HTML ships the real number (for Google, link previews and
+        // no-JS visitors); reset it so the count-up still starts from 0.
+        counter.textContent = "0" + suffix;
+
         gsap.to(obj, {
           value: end,
           duration: 1.6,
@@ -299,17 +303,17 @@ export default function StatsSection() {
           </div>
         </article>
 
-        {/* 42+ */}
+        {/* 50+ */}
 
         <article
           className={`${styles.card} ${styles.purpleCard}`}
         >
           <div
             className={styles.number}
-            data-counter="42"
+            data-counter="50"
             data-suffix="+"
           >
-            0+
+            50+
           </div>
 
           <div className={styles.cardFooter}>
@@ -327,7 +331,7 @@ export default function StatsSection() {
             data-counter="27"
             data-suffix="+"
           >
-            0+
+            27+
           </div>
 
           <div className={styles.cardFooter}>
@@ -345,7 +349,7 @@ export default function StatsSection() {
             data-counter="4"
             data-suffix="+"
           >
-            0+
+            4+
           </div>
 
           <div className={styles.cardFooter}>
@@ -363,7 +367,7 @@ export default function StatsSection() {
             data-counter="10"
             data-suffix="M+"
           >
-            0M+
+            10M+
           </div>
 
           <div className={styles.cardFooterNoBorder}>

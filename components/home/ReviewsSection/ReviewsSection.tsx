@@ -586,7 +586,7 @@ export default function ReviewsSection({
           <br />
 
           <span>
-            team of 42 digitally
+            team of 20 digitally
             native{" "}
           </span>
 

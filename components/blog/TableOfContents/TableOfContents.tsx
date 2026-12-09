@@ -11,12 +11,16 @@ interface Heading {
 
 function extractHeadings(html: string): Heading[] {
   const headings: Heading[] = [];
-  const regex = /<(h[23])[^>]*(?:id=["']([^"']+)["'])?[^>]*>(.*?)<\/h[23]>/gi;
+  const regex = /<(h[23])([^>]*)>(.*?)<\/h[23]>/gi;
   let match;
   let counter = 0;
   while ((match = regex.exec(html)) !== null) {
-    const level = parseInt(match[1].replace('h', ''), 10);
-    const rawId = match[2];
+    const attrs = match[2];
+    // Keep the original nesting for headings renumbered by normalizeHeadingLevels.
+    const visual = attrs.match(/data-visual-level=["'](\d)["']/);
+    const level = visual ? Number(visual[1]) : parseInt(match[1].replace('h', ''), 10);
+    const idMatch = attrs.match(/\bid=["']([^"']+)["']/);
+    const rawId = idMatch?.[1];
     const text = match[3].replace(/<[^>]*>/g, '').trim();
     if (!text) continue;
     const id = rawId || `heading-${counter}`;

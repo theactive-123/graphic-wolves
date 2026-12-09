@@ -44,9 +44,11 @@ function StudyMedia({
 export default function CaseStudyDetail({
   study,
   nextStudy,
+  servicePage,
 }: {
   study: CaseStudy;
   nextStudy?: CaseStudy;
+  servicePage?: { href: string; label: string };
 }) {
   return (
     <article className={styles.page}>
@@ -68,6 +70,11 @@ export default function CaseStudyDetail({
           <p className={styles.category}>{study.eyebrow ?? study.category}</p>
           <h1 className={styles.title}>{study.title}</h1>
           <p className={styles.caption}>{study.caption}</p>
+          {servicePage && (
+            <Link className={styles.serviceLink} href={servicePage.href}>
+              {servicePage.label} <span aria-hidden="true">→</span>
+            </Link>
+          )}
 
           <div className={styles.services}>
             <h2 className={styles.servicesTitle}>Services</h2>

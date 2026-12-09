@@ -11,6 +11,7 @@ import Link from "next/link";
 import gsap from "gsap";
 
 import styles from "./FooterSection.module.css";
+import { CONTACT } from "@/lib/seo";
 
 /* =========================================================
    MENU
@@ -798,6 +799,12 @@ export default function FooterSection() {
                 stores that actually grow
                 the business behind them
               </p>
+
+              <address className={styles.contactLine}>
+                <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+                <span aria-hidden="true"> · </span>
+                <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+              </address>
             </div>
 
             {/* =========================================

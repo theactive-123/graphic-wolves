@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import ServiceDetails from "@/components/services/ServiceDetails/ServiceDetails";
+import { SERVICE_CONTENT } from "@/lib/service-content";
 import Header from "@/components/layout/Header/Header";
 import BrandingHero from "@/components/services/Branding/BrandingHero/BrandingHero";
 import BrandStatementSection from "@/components/services/Branding/BrandStatementSection/BrandStatementSection";
@@ -7,10 +10,11 @@ import BrandingFeaturedWork from "@/components/services/Branding/BrandingFeature
 import ReviewsSection from "@/components/home/ReviewsSection/ReviewsSection";
 import FooterSection from "@/components/layout/Footer/FooterSection";
 
-export const metadata: Metadata = {
-  title: { absolute: "Brand Identity Design Services | Graphic Wolves" },
+export const metadata: Metadata = pageMetadata({
+  title: "Brand Identity Design Services | Graphic Wolves",
   description:
-    "Build a stronger brand with Graphic Wolves. We offer brand strategy, logo design, visual identity, and rebranding services tailored to your business goals.",
+    "Brand strategy, logo design, visual identity and rebranding from Graphic Wolves, built to make your business look as good as it is.",
+  path: "/services/branding",
   keywords: [
     "brand identity design services",
     "brand strategy agency",
@@ -19,8 +23,7 @@ export const metadata: Metadata = {
     "brand positioning agency",
     "startup branding agency",
   ],
-  alternates: { canonical: "/services/branding" },
-};
+});
 
 export default function BrandingPage() {
   return (
@@ -30,6 +33,7 @@ export default function BrandingPage() {
       <BrandStatementSection />
       <ToolsTechnologiesSection />
       <BrandingFeaturedWork />
+      <ServiceDetails content={SERVICE_CONTENT["branding"]} id="branding" />
       <ReviewsSection />
       <FooterSection />
     </main>

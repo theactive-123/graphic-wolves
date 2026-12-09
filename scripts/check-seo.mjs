@@ -65,8 +65,13 @@ collect('app');
 const studies = [...readFileSync('components/case-studies/data.ts', 'utf8').matchAll(/(?:"slug"|slug):\s*"([^"]+)"/g)].map(m => '/our-work/' + m[1]);
 check(studies.length >= 9, 'expected at least the nine requested case studies');
 for (const path of studies) expected.add(origin + path);
-for (const post of posts) if (!post.content.protected && post.yoast_head_json?.robots?.index !== 'noindex') expected.add(origin + '/blog/' + post.slug);
-for (const category of categories) expected.add(origin + '/blog/category/' + category.slug);
+// Mirrors isIndexablePost: the WordPress backend is noindex site-wide, so Yoast robots values are ignored.
+for (const post of posts) if (!post.content.protected) expected.add(origin + '/blog/' + post.slug);
+// Keep in sync with NOINDEX_CATEGORY_SLUGS in lib/blog-categories.ts.
+const noindexCategories = new Set(['uncategorized']);
+for (const category of categories) {
+  if (!noindexCategories.has(category.slug)) expected.add(origin + '/blog/category/' + category.slug);
+}
 for (const url of expected) check(urls.includes(url), 'missing sitemap URL: ' + url);
 for (const url of urls) check(expected.has(url), 'unexpected sitemap URL: ' + url);
 const links = new Set();

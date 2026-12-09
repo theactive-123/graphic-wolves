@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import ScrollChatVisibility from "@/components/layout/ScrollChatVisibility";
 import "./globals.css";
+import { CONTACT, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import BackToTopButton from "@/components/layout/BackToTopButton/BackToTopButton";
 import SmoothScroll from "@/components/layout/SmoothScroll/SmoothScroll";
 export const metadata: Metadata = {
@@ -26,6 +27,18 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+  },
+
+  openGraph: {
+    siteName: "Graphic Wolves",
+    locale: "en_US",
+    type: "website",
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630 }],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    images: [DEFAULT_OG_IMAGE],
   },
 
   manifest: "/site.webmanifest",
@@ -69,8 +82,22 @@ const organizationSchema = {
   "@id": "https://graphicwolves.com/#organization",
   url: "https://graphicwolves.com",
   name: "Graphic Wolves",
+  logo: "https://graphicwolves.com/images/footer/graphic-wolves-logo.svg",
+  image: "https://graphicwolves.com/og/default.jpg",
   description:
     "Creative agency for branding, development and e-commerce.",
+  email: CONTACT.email,
+  telephone: CONTACT.phoneE164,
+  address: { "@type": "PostalAddress", addressCountry: CONTACT.country },
+  numberOfEmployees: { "@type": "QuantitativeValue", value: 20 },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    telephone: CONTACT.phoneE164,
+    email: CONTACT.email,
+    areaServed: "US",
+    availableLanguage: "English",
+  },
   sameAs: [
     "https://www.facebook.com/graphicwolves",
     "https://www.instagram.com/graphic_wolves",

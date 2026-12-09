@@ -7,7 +7,11 @@ import {
   estimateReadTime,
   formatDate,
   ensureHeadingIds,
+  normalizeHeadingLevels,
+  lazyLoadContentImages,
+  decodeEntities,
 } from '@/lib/wordpress/types';
+import { BLOG_AUTHOR } from '@/lib/blog-author';
 import TableOfContents from '@/components/blog/TableOfContents/TableOfContents';
 import styles from './PostContent.module.css';
 
@@ -20,9 +24,9 @@ export default function PostContent({ post }: PostContentProps) {
   const categories = getPostCategories(post);
   const readTime = estimateReadTime(post.content.rendered);
 
-  const excerptText = post.excerpt.rendered.replace(/<[^>]*>/g, '').trim();
+  const excerptText = decodeEntities(post.excerpt.rendered.replace(/<[^>]*>/g, '')).trim();
 
-  const contentHtml = ensureHeadingIds(post.content.rendered);
+  const contentHtml = lazyLoadContentImages(ensureHeadingIds(normalizeHeadingLevels(post.content.rendered)));
 
   return (
     <article className={styles.article}>
@@ -54,6 +58,16 @@ export default function PostContent({ post }: PostContentProps) {
         />
         {excerptText && <p className={styles.excerpt}>{excerptText}</p>}
         <div className={styles.meta}>
+          <span className={styles.byline}>
+            <img
+              src={BLOG_AUTHOR.avatar}
+              alt=""
+              width={28}
+              height={28}
+              className={styles.bylineAvatar}
+            />
+            By {BLOG_AUTHOR.name}
+          </span>
           <time dateTime={post.date} className={styles.date}>
             {formatDate(post.date)}
           </time>
@@ -91,11 +105,8 @@ export default function PostContent({ post }: PostContentProps) {
                 className={styles.aboutLogo}
               />
             </div>
-            <h3 className={styles.aboutTitle}>About Graphic Wolves</h3>
-            <p className={styles.aboutDesc}>
-              we&apos;re a pack of brand, web develop, and e-commerce nerds who love building
-              sites and stores that actually grow the business behind them
-            </p>
+            <h3 className={styles.aboutTitle}>Written by the {BLOG_AUTHOR.name}</h3>
+            <p className={styles.aboutDesc}>{BLOG_AUTHOR.bio}</p>
             <hr className={styles.aboutDivider} />
             <Link href="/services" className={styles.aboutBtn}>
               View Our Services

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Hero from "@/components/home/Hero/Hero";
 import HorizontalWords from "@/components/home/HorizontalWords/HorizontalWords";
 import FutureSection from "@/components/home/FutureSection/FutureSection";
@@ -10,14 +11,12 @@ import FeaturedWorkSection from "@/components/home/FeaturedWorkSection/FeaturedW
 import ProudClientsSection from "@/components/home/ProudClientsSection/ProudClientsSection";
 import FooterSection from "@/components/layout/Footer/FooterSection";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Top Digital Design Agency | Graphic Wolves",
-  },
+export const metadata: Metadata = pageMetadata({
+  title: "Top Digital Design Agency | Graphic Wolves",
   description:
-    "Elevate your brand with a top Digital Design Agency. Graphic Wolves delivers standout graphic design, branding, and website development services.",
-  alternates: { canonical: "/" },
-};
+    "Graphic Wolves is a digital design agency for brand identity, custom websites and Shopify stores. 50+ brands built and grown by a team of 20.",
+  path: "/",
+});
 
 export default function HomePage() {
   return (
