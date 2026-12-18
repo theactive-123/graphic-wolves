@@ -3,8 +3,8 @@ import styles from "./ContactDetails.module.css";
 const contactCards = [
   {
     label: "Call us",
-    value: "+1 (832) 452-3473",
-    href: "tel:+18324523473",
+    value: "+1 (713) 581-8459",
+    href: "tel:+17135818459",
     description: "Let’s talk about what you’re building.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">

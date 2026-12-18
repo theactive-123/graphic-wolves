@@ -6,9 +6,9 @@ export const SITE_NAME = "Graphic Wolves";
 export const DEFAULT_OG_IMAGE = "/og/default.jpg";
 
 export const CONTACT = {
-  phone: "+1 (832) 452-3473",
-  phoneHref: "tel:+18324523473",
-  phoneE164: "+18324523473",
+  phone: "+1 (713) 581-8459",
+  phoneHref: "tel:+17135818459",
+  phoneE164: "+17135818459",
   email: "info@graphicwolves.com",
   country: "US",
 };
