@@ -12,7 +12,7 @@ import FooterSection from "@/components/layout/Footer/FooterSection";
 export const metadata: Metadata = pageMetadata({
   title: "Contact Graphic Wolves | Branding & Web Design",
   description:
-    "Contact Graphic Wolves about branding, web design or a Shopify store. Call +1 (832) 452-3473, email info@graphicwolves.com or send a brief.",
+    "Contact Graphic Wolves about branding, web design or a Shopify store. Call +1 (713) 581-8459, email info@graphicwolves.com or send a brief.",
   path: "/contact",
 });
 
