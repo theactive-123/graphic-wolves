@@ -605,7 +605,7 @@ export default function FooterSection() {
         const response = await fetch("/api/newsletter", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, phone: formData.get("phone"), pageUrl: window.location.href }),
+          body: JSON.stringify({ email, pageUrl: window.location.href }),
         });
         const result = await response.json();
 
@@ -867,7 +867,6 @@ export default function FooterSection() {
                   handleSubmit
                 }
               >
-                <input type="tel" name="phone" required pattern=".*[0-9].*" autoComplete="tel" placeholder="Phone number" aria-label="Phone number" />
                 <input
                   type="email"
                   name="email"
