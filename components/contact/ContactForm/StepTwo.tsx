@@ -77,7 +77,7 @@ export default function StepTwo({
             Phone Number <span className={styles.requiredStar}>*</span>
           </label>
           <input
-            id="phoneNo"
+            id="phoneNo" required
             type="tel"
             value={data.phoneNo}
             onChange={(e) => updateField("phoneNo", e.target.value)}
@@ -92,10 +92,10 @@ export default function StepTwo({
         {/* Email */}
         <div className={styles.fieldBlock}>
           <label className={styles.label} htmlFor="email">
-            Enter your email
+            Enter your email *
           </label>
           <input
-            id="email"
+            id="email" required
             type="email"
             value={data.email}
             onChange={(e) => updateField("email", e.target.value)}

@@ -6,6 +6,8 @@ import { BRAND, emailLayout, escapeHtml } from "@/lib/email-template";
 interface ScheduleRequest {
   name?: unknown;
   email?: unknown;
+  phone?: unknown;
+  pageUrl?: unknown;
   notes?: unknown;
   startsAt?: unknown;
   timeZone?: unknown;
@@ -24,6 +26,10 @@ export async function POST(request: Request) {
     }
     const body = payload as ScheduleRequest;
     const name = typeof body.name === "string" ? body.name.trim() : "";
+    const phone = typeof body.phone === "string" ? body.phone.trim() : "";
+    if (!/[0-9]/.test(phone)) {
+      return Response.json({ message: "Please enter your phone number." }, { status: 400 });
+    }
     const email = typeof body.email === "string" ? body.email.trim() : "";
     const notes = typeof body.notes === "string" ? body.notes.trim() : "";
     const startsAt = typeof body.startsAt === "string" ? body.startsAt : "";
@@ -211,7 +217,7 @@ export async function POST(request: Request) {
       }),
     ]);
 
-    const crmSynced = await sendCrmLead("schedule", { name, email, message: notes, startsAt, timeZone }, request);
+    const crmSynced = await sendCrmLead("schedule", { name, email, message: notes, startsAt, timeZone, phone }, request, body.pageUrl);
 
     return NextResponse.json({
       success: true,

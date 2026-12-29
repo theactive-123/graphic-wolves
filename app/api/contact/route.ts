@@ -7,7 +7,8 @@ interface ContactRequest {
   yourName: string;
   companyName: string;
   phoneNo: string;
-  email?: string;
+  email: string;
+  pageUrl?: string;
   role: string;
   services: string[];
   companyDescription: string;
@@ -119,7 +120,8 @@ export async function POST(request: Request) {
     if (
       !yourName?.trim() ||
       !companyName?.trim() ||
-      !phoneNo?.trim() ||
+      typeof phoneNo !== "string" || !/[0-9]/.test(phoneNo) ||
+      typeof email !== "string" || !email.trim() ||
       !role?.trim() ||
       !services?.length ||
       !companyDescription?.trim() ||
@@ -131,7 +133,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // Validate email only when provided
     if (email?.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json(
         { message: "Please enter a valid email address." },
@@ -318,7 +319,7 @@ Graphic Wolves
       });
     }
 
-    const crmSynced = await sendCrmLead("contact", { name: yourName, company: companyName, phone: phoneNo, email: safeEmail, role, services, companyDescription, message: projectDetails }, request);
+    const crmSynced = await sendCrmLead("contact", { name: yourName, company: companyName, phone: phoneNo, email: safeEmail, role, services, companyDescription, message: projectDetails }, request, body.pageUrl);
 
     return NextResponse.json({
       success: true,

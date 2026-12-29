@@ -65,12 +65,12 @@ export default function ContactForm() {
       newErrors.companyName = "Please enter your company name.";
     }
 
-    if (!formData.phoneNo.trim()) {
+    if (!/[0-9]/.test(formData.phoneNo)) {
       newErrors.phoneNo = "Please enter your phone number.";
     }
 
     if (
-      formData.email.trim() &&
+      !formData.email.trim() ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)
     ) {
       newErrors.email = "Please enter a valid email address.";
@@ -127,7 +127,7 @@ export default function ContactForm() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, pageUrl: window.location.href }),
       });
 
       const result = await response.json();

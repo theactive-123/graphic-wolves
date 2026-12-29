@@ -7,7 +7,11 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {
   try {
-    const body = (await request.json()) as { email?: unknown };
+    const body = (await request.json()) as { email?: unknown; phone?: unknown; pageUrl?: unknown };
+    const phone = typeof body.phone === "string" ? body.phone.trim() : "";
+    if (!/[0-9]/.test(phone)) {
+      return Response.json({ message: "Please enter your phone number." }, { status: 400 });
+    }
     const email = typeof body.email === "string" ? body.email.trim() : "";
 
     if (!email || email.length > 254 || !emailPattern.test(email)) {
@@ -86,7 +90,7 @@ export async function POST(request: Request) {
       }),
     ]);
 
-    const crmSynced = await sendCrmLead("newsletter", { email }, request);
+    const crmSynced = await sendCrmLead("newsletter", { email, phone }, request, body.pageUrl);
 
     return NextResponse.json({
       success: true,

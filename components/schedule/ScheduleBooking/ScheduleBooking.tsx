@@ -263,6 +263,8 @@ export default function ScheduleBooking() {
         body: JSON.stringify({
           name,
           email,
+          phone: new FormData(event.currentTarget).get("phone"),
+          pageUrl: window.location.href,
           notes,
           startsAt: selectedStart.toISOString(),
           timeZone,
@@ -566,6 +568,10 @@ export default function ScheduleBooking() {
                 />
               </label>
 
+              <label className={styles.field}>
+                <span>Phone <b>*</b></span>
+                <input type="tel" name="phone" required pattern=".*[0-9].*" autoComplete="tel" placeholder="Phone number" aria-label="Phone number" />
+              </label>
               <label className={styles.field}>
                 <span>Email <b>*</b></span>
                 <input

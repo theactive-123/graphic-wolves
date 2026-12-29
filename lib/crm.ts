@@ -6,11 +6,12 @@ type FormKind = "newsletter" | "contact" | "schedule";
 export async function sendCrmLead(
   form: FormKind,
   fields: Record<string, unknown>,
-  request?: Request
+  request?: Request,
+  submittedUrl?: unknown
 ): Promise<boolean> {
   let pageUrl: string | undefined;
   try {
-    const referrer=request?.headers.get("referer");
+    const referrer = typeof submittedUrl === "string" ? submittedUrl : request?.headers.get("referer");
     if(referrer){const url=new URL(referrer);if(["https:","http:"].includes(url.protocol)&&url.origin===new URL(request!.url).origin&&!url.username&&!url.password){url.hash="";pageUrl=url.href;}}
   } catch {}
   const baseUrl = process.env.CRM_BASE_URL;
@@ -35,7 +36,14 @@ export async function sendCrmLead(
         body: JSON.stringify({
           type: "form",
           source: `nextjs-${form}-form`,
-          data: { form_type: form, fields, ...(pageUrl ? {url:pageUrl} : {}) },
+          data: {
+            form_type: form,
+            fields: {
+              ...fields,
+              ...(pageUrl && { page_url: pageUrl, route: new URL(pageUrl).pathname }),
+            },
+            url: pageUrl,
+          },
         }),
         cache: "no-store",
         signal: AbortSignal.timeout(10000),
